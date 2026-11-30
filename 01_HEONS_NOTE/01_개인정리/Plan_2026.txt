@@ -1,4 +1,10 @@
+- AI Agente
+  (GhatGPT, Gemini, Claude)
+
 - React
+
 - Python
+
 - Websquare
+
 - Postgre
