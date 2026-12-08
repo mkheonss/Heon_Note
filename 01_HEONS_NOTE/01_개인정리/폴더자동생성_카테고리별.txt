@@ -1,0 +1,15 @@
+아래 내용을 카테고리별 정리를 하여 배치파일(폴더생성.bat)을 만들어 실행한다.
+
+@echo off
+chcp 65001 > nul
+set BASE_DIR=D:\MyNote
+
+mkdir "%BASE_DIR%\01_Projects"
+mkdir "%BASE_DIR%\02_Database\Oracle"
+mkdir "%BASE_DIR%\02_Database\PostgreSQL"
+mkdir "%BASE_DIR%\03_Backend_Frontend\Java_Spring"
+mkdir "%BASE_DIR%\03_Backend_Frontend\React_UI"
+mkdir "%BASE_DIR%\04_Tools_Env\Git"
+mkdir "%BASE_DIR%\04_Tools_Env\IDE_Server"
+mkdir "%BASE_DIR%\05_AI_Automation"
+mkdir "%BASE_DIR%\99_Archive"

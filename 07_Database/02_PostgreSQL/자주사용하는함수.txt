@@ -1,0 +1,57 @@
+
+1.문자열 함수
+
+
+함수명	설명 및 예시	Oracle 대응
+CONCAT / ||	문자열 연결 (CONCAT('A', 'B') 또는 'A' || 'B')
+참고: CONCAT은 NULL을 무시하고 연결하지만, ||는 NULL이 섞이면 전체가 NULL이 됩니다.	CONCAT / ||
+SUBSTRING	문자열 자르기 (SUBSTRING('PostgreSQL' FROM 1 FOR 4) → 'Post')
+SUBSTR('PostgreSQL', 1, 4) 형태도 지원합니다.	SUBSTR
+REPLACE	특정 문자열 치환 (REPLACE('abc', 'b', 'x') → 'axc')	REPLACE
+TRIM / LTRIM / RTRIM	양쪽, 왼쪽, 오른쪽 공백(또는 지정 문자) 제거 (TRIM('  hi  ') → 'hi')	TRIM / LTRIM / RTRIM
+LPAD / RPAD	지정한 길이가 될 때까지 왼쪽/오른쪽에 문자 채우기 (LPAD('7', 3, '0') → '007')	LPAD / RPAD
+SPLIT_PART	구분자로 문자열을 나눈 뒤 N번째 값 반환 (SPLIT_PART('a,b,c', ',', 2) → 'b')	REGEXP_SUBSTR
+POSITION / STRPOS	특정 문자열 위치 찾기 (STRPOS('hello', 'e') → 2)	INSTR
+
+
+2. 날짜 및 시간 함수
+
+
+함수명	설명 및 예시	Oracle 대응
+NOW() / CURRENT_TIMESTAMP	트랜잭션 시작 기준 현재 날짜와 시간 반환 (TIMESTAMP WITH TIME ZONE)	SYSDATE / SYSTIMESTAMP
+CURRENT_DATE	현재 날짜만 반환 (YYYY-MM-DD)	TRUNC(SYSDATE)
+TO_CHAR	날짜나 숫자를 지정 포맷의 문자열로 변환 (TO_CHAR(NOW(), 'YYYY-MM-DD HH24:MI:SS'))	TO_CHAR
+TO_DATE / TO_TIMESTAMP	문자열을 날짜/타임스탬프로 변환 (TO_TIMESTAMP('20261209', 'YYYYMMDD'))	TO_DATE / TO_TIMESTAMP
+DATE_TRUNC	지정 단위(년, 월, 일, 시 등) 아래를 버림 (DATE_TRUNC('month', NOW()) → 해당 월 1일 00:00:00)	TRUNC(date, 'MM')
+EXTRACT	날짜에서 년, 월, 일, 요일 등 특정 값 추출 (EXTRACT(YEAR FROM NOW()))	EXTRACT
+INTERVAL 연산	날짜 더하기/빼기 (NOW() + INTERVAL '7 days', NOW() - INTERVAL '1 month')	SYSDATE + 7 / ADD_MONTHS
+
+
+3. NULL 및 조건 처리 함수
+
+
+함수명	설명 및 예시	Oracle 대응
+COALESCE	인자 중 NULL이 아닌 첫 번째 값 반환 (COALESCE(col, '기본값'))	NVL / COALESCE
+NULLIF	두 값이 같으면 NULL, 다르면 첫 번째 값 반환 (NULLIF(col, '') → 빈 문자열을 NULL로 치환 시 유용)	NULLIF
+CASE WHEN	조건별 분기 처리 (CASE WHEN score >= 90 THEN 'A' ELSE 'B' END)	DECODE / CASE WHEN
+GREATEST / LEAST	나열된 값 중 최댓값 / 최솟값 반환 (GREATEST(10, 20, 5) → 20)	GREATEST / LEAST
+
+
+4. 집계 및 윈도우 함수
+
+
+함수명	설명 및 예시	Oracle 대응
+COUNT / SUM / AVG / MIN / MAX	기본 그룹 집계 함수 (COUNT(*), SUM(price))	동일
+STRING_AGG	그룹 내 문자열을 구분자로 합치기 (STRING_AGG(name, ', ' ORDER BY name))	LISTAGG
+ARRAY_AGG	그룹 내 값들을 배열(Array) 형태로 묶기 (ARRAY_AGG(id))	COLLECT
+ROW_NUMBER()	파티션 내 순번 부여 (ROW_NUMBER() OVER(PARTITION BY dept ORDER BY sal DESC))	동일
+LAG() / LEAD()	이전 행 / 다음 행의 값 참조 (LAG(val, 1) OVER(ORDER BY dt))	동일
+
+
+5. 타입 변환 및 JSON 함수
+
+
+함수명	설명 및 예시	비고
+CAST / ::	데이터 타입 변환 (CAST('123' AS INTEGER) 또는 '123'::INT)	PostgreSQL은 :: 축약 문법을 매우 자주 사용
+JSONB_EXTRACT_PATH_TEXT (->>)	JSONB 데이터에서 특정 키의 값을 텍스트로 추출 (data->>'user_name')	JSON 데이터 조회 시 필수
+JSONB_BUILD_OBJECT	키-값 쌍으로 JSONB 객체 생성 (JSONB_BUILD_OBJECT('id', 1, 'name', 'Kim'))	API 응답용 데이터 조립 시 유용
