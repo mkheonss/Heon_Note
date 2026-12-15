@@ -1,0 +1,4 @@
+NexacroN 툴 라이선스 :  기간 제한 없는 라이선스로 업데이트 하시면 됩니다.
+========================================================================
+Application/Service Name : GSI최신화_WMS_UI툴
+Developer License Key : S3HDUZDQEKTHGU4GDP32WAXEARZWQ64E5
