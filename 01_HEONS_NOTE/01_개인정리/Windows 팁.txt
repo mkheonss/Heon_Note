@@ -5,3 +5,13 @@
 새 가상 데스크탑 열기	Ctrl + Windows 키 + D	화면이 전환되며 새로운 데스크탑이 열린다.
 가상 데스크탑 간 이동	Ctrl + Windows 키 + 방향키	우(→) 방향키를 누르면 다음 데스크탑으로, 좌(←) 방향키를 누르면 이전 데스크탑으로 순차적으로 이동한다.
 현재 가상 데스크탑 닫기	Ctrl + Windows 키 + F4	현재 열려 있는 가상 데스크탑이 닫힌다.
+
+
+########################
+ 바탕화면 아이콘 배치
+########################
+- 바탕화면 아이콘 정렬 백업
+reg export "HKCU\Software\Microsoft\Windows\Shell\Bags\1\Desktop" "$env:USERPROFILE\Documents\desktop_icons_backup.reg" /y
+
+- 바탕화면 아이콘 정렬 복원
+reg import "$env:USERPROFILE\Documents\desktop_icons_backup.reg"
