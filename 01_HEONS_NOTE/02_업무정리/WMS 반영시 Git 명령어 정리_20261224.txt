@@ -1,0 +1,86 @@
+WMS 반영시
+▶ 다음에 반영할 때 순서
+VS Code 터미널(Git Bash)에서 한 줄씩 실행
+
+작업 폴더: 커밋하기
+cd "C:/WMS-NX/workspace/GSIWM"
+git status -sb
+git add 파일경로
+git diff --cached --name-status
+git commit -m "커밋 메시지"
+git log --oneline -3
+맨 앞 10자리가 커밋 번호. 이번에 만든 커밋의 번호를 적어 둔다
+
+git push origin feature/om_deepdive
+dev 폴더: 반영하기
+
+cd "C:/e/GSIWM_dev"
+git pull --ff-only origin dev
+git cherry-pick 커밋번호
+git diff --name-status origin/dev HEAD
+올리려던 파일만 나오면 push 한다.
+
+git push origin dev
+git status -sb
+## dev...origin/dev만 나오면 끝. 
+
+cd "C:/WMS-NX/workspace/GSIWM"로 작업 폴더에 돌아오세요.
+
+참고로, 앞 커밋과 다른점
+커밋이 몇 개든 헷갈리지 않도록 feature/om_deepdive~2.. 같은 범위 대신 커밋 번호를 직접 적는 방식으로 바꿈.
+여러 개면 먼저 만든 것부터 적는다.  ( git cherry-pick e8b41818d3 b7064ebe18)
+
+
+
+이 2개는 원본 화면 파일(.xfdl)이 source/nexacro 아래에 없고 생성된 .js만 남아 있습니다. 앞으로 쓸 화면이 아니라면 숨기기 대신 삭제해도 되지만, 확실하지 않으면 숨기기만 하세요.
+
+11개 모두 숨겨도 개발에는 지장이 없습니다. 숨기는 명령은 PPT 11장에 있습니다. 직접 다시 확인하실 때는 작업 폴더에서 아래 명령을 쓰세요.
+
+git status -sb
+=========================================
+$ git status -sb	===> 실행한 목록
+## feature/om_deepdive...origin/feature/om_deepdive
+ M source/web/WEB-INF/wms-servlet.xml
+ D source/web/wms/pda/Run.html
+ M source/web/wms/pda/Run.zip
+ M source/web/wms/pda/index.html
+ M source/web/wms/pda/launch.html
+ M source/web/wms/pda/popup.html
+ M source/web/wms/pda/quickview.html
+ M source/web/wms/pda/start.json
+ M source/web/wms/pda/start_macos.json
+?? source/web/wms/pda/admin/checkstock2.xfdl.js
+?? source/web/wms/pda/gcstdinv/invn_repl_std_temp2.xfdl.js
+=========================================
+
+숨긴 뒤에 목록을 볼 때는 명령이 다릅니다.
+
+git ls-files -v | grep '^S'
+cat .git/info/exclude
+
+첫 번째는 숨긴 9개(S 표시), 두 번째는 숨긴 2개를 보여줍니다.
+
+11개 파일 숨기기 직접 실행해줘~
+
+11개 파일을 모두 숨겼습니다. 파일 내용은 숨기기 전과 똑같고, 8090 포트 설정도 그대로입니다.
+
+이제 작업 폴더에서 git status -sb를 실행하면 한 줄만 나옵니다.
+
+## feature/om_deepdive...origin/feature/om_deepdive
+
+앞으로는 직접 수정한 파일만 목록에 나옵니다. 이 설정은 내 PC에만 적용되고, 커밋되거나 다른 분께 영향을 주지 않습니다.
+
+기억하실 것
+숨긴 파일은 고쳐도 목록에 나오지 않습니다. 특히 wms-servlet.xml에 포트 말고 다른 설정을 추가해 반영해야 할 때는 먼저 숨김을 해제하세요.
+git pull이 이 파일들 때문에 막힐 수 있습니다. Your local changes to the following files would be overwritten이 나오고 숨긴 파일 이름이 보이면 같은 방법으로 해제하면 됩니다.
+해제 방법
+
+작업 폴더(Git Bash)에서 실행하세요. 한 파일만 해제할 때:
+
+git update-index --no-skip-worktree source/web/WEB-INF/wms-servlet.xml
+
+9개를 모두 해제할 때:
+
+git update-index --no-skip-worktree source/web/WEB-INF/wms-servlet.xml source/web/wms/pda/{Run.html,Run.zip,index.html,launch.html,popup.html,quickview.html,start.json,start_macos.json}
+
+나머지 2개(checkstock2.xfdl.js, invn_repl_std_temp2.xfdl.js)는 .git/info/exclude 파일에서 해당 줄을 지우면 다시 보입니다.
